@@ -1,0 +1,23 @@
+# Cargo build artifacts
+/target
+**/target/
+
+# Debug & profiling outputs
+*.pdb
+*.profraw
+*.profdata
+flamegraph.svg
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local environment secrets
+.env
+.env.*
+!.env.example

@@ -1,226 +1,98 @@
-# Rust Learning Guide
+# Rust-Learning — Zero to Systems Mastery
 
-This guide will help you get started with Rust, from setting up your environment to building intermediate-level projects. Whether you're a complete beginner or have some programming experience, this guide will walk you through the essential steps.
+![Rust](https://img.shields.io/badge/Rust-2021%20Edition-orange?logo=rust)
+![Dependencies](https://img.shields.io/badge/dependencies-stdlib%20only%20(100%25%20offline)-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
----
-
-## Table of Contents
-
-1. [Getting Started](#getting-started)
-2. [Setting Up Your Rust Environment](#setting-up-your-rust-environment)
-3. [Hello, World!](#hello-world)
-4. [Understanding Rust Basics](#understanding-rust-basics)
-5. [Building Your First Project](#building-your-first-project)
-6. [Intermediate Topics](#intermediate-topics)
-7. [Resources for Further Learning](#resources-for-further-learning)
+A Rust study workspace with runnable lessons and a roadmap from core syntax to systems programming. The curriculum table shows which tracks are ready.
 
 ---
 
-## Getting Started
+## Learning Path Architecture
 
-Rust is a systems programming language focusing on safety, speed, and concurrency. It has a strong type system and guarantees memory safety without needing a garbage collector.
-
-### Why Learn Rust?
-- High performance.
-- Memory safety without a garbage collector.
-- Modern tooling.
-- Ideal for web assembly, embedded systems, and large-scale projects.
+```mermaid
+flowchart LR
+    T0["00: Setup\nfirst_project"] --> T1["01: Foundations\nTypes & Control Flow"]
+    T1 --> T2["02: Ownership\nBorrowing & Lifetimes"]
+    T2 --> T3["03: Types & Errors\nEnums, Option, Result"]
+    T3 --> T4["04: Collections\nIterators & Closures"]
+    T4 --> T5["05: Traits & Generics\nDispatch & Type-State"]
+    T5 --> T6["06: Smart Pointers\nBox, Rc, RefCell, Arena"]
+    T6 --> T7["07: Concurrency\nThreads, Locks, Atomics"]
+    T7 --> T8["08: Async Internals\nFuture, Pin, Executor"]
+    T8 --> T9["09: Systems Rust\nMacros, Unsafe, Zero-Copy"]
+    T9 --> T10["10: Capstones\nCLI, KV-DB, HTTP, Redis, VM"]
+```
 
 ---
 
-## Setting Up Your Rust Environment
+## Core Rust Mental Model (Read This First)
 
-### Install Rust
+Safe Rust uses ownership and borrowing to prevent errors such as dangling
+references and data races. A local binding can own a fixed-size handle such
+as a `String` while the handle manages a separate, growable buffer.
 
-1. Install Rust using [rustup](https://rustup.rs/):
-   ```bash
-   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-   ```
-2. Verify installation:
-   ```bash
-   rustc --version
-   ```
+```mermaid
+flowchart LR
+    OWNER["Local binding owns a String"] --> HANDLE["String handle: pointer, length, capacity"]
+    HANDLE --> BUFFER["Heap allocation: UTF-8 bytes"]
+    SLICE["Borrowed str slice: pointer and length"] --> BUFFER
+    OWNER --> DROP["Scope exit drops the owned String"]
+```
 
-### Update Rust
-Keep your Rust installation up to date:
+Use the [standard library's String representation guide](https://doc.rust-lang.org/std/string/struct.String.html#representation) for the details.
+
+---
+
+## Quick Start
+
 ```bash
-rustup update
+# 1. Verify Rust & Cargo are installed (https://rustup.rs/)
+rustc --version && cargo --version
+
+# 2. Run all tests across the entire workspace (100% offline, zero external crates)
+cargo test --workspace
+
+# 3. Run a specific track's tests with println! output visible
+cargo test -p foundations -- --nocapture
+
+# 4. Run the original starter binaries
+cargo run -p first_project
+cargo run -p first_project --bin advance
 ```
 
 ---
 
-## Hello, World!
+## Curriculum Map (10 Tracks + 5 Capstones)
 
-Create your first Rust program:
-
-1. Create a new file `main.rs`:
-   ```rust
-   fn main() {
-       println!("Hello, world!");
-   }
-   ```
-
-2. Compile and run the program:
-   ```bash
-   rustc main.rs
-   ./main
-   ```
-
----
-
-## Understanding Rust Basics
-
-### Variables
-Rust variables are immutable by default:
-```rust
-let x = 5; // Immutable
-let mut y = 10; // Mutable
-```
-
-### Data Types
-```rust
-let int: i32 = 10;
-let float: f64 = 3.14;
-let boolean: bool = true;
-let character: char = 'A';
-```
-
-### Control Flow
-```rust
-if x > 5 {
-    println!("x is greater than 5");
-} else {
-    println!("x is 5 or less");
-}
-
-for i in 0..5 {
-    println!("Iteration: {}", i);
-}
-```
-
-### Functions
-```rust
-fn add(a: i32, b: i32) -> i32 {
-    a + b
-}
-
-fn main() {
-    let result = add(2, 3);
-    println!("The sum is {}", result);
-}
-```
+| Track | Crate / Directory | Core Concepts | Status |
+| --- | --- | --- | --- |
+| **00** | [`first_project/`](first_project/) | Starter walkthrough (`main.rs`) + intermediate sampler (`bin/advance.rs`) | Ready |
+| **01** | `01-foundations/` | Immutability, shadowing, overflow arithmetic, control flow, modules & visibility | Planned (Batch 2) |
+| **02** | `02-ownership-memory/` | Stack/heap, Move vs Copy, NLL borrow checker, UTF-8 slices, lifetimes & elision | Planned (Batch 3) |
+| **03** | `03-types-patterns/` | Struct builders, algebraic enums, exhaustive `match`, `Option`/`Result`, custom `Error` | Planned (Batch 4) |
+| **04** | `04-collections-iterators/` | `Vec` growth, `HashMap` Entry API, `BTreeMap`, `Fn`/`FnMut`/`FnOnce`, custom iterators | Planned (Batch 5) |
+| **05** | `05-generics-traits/` | Trait bounds, associated types, static vs dynamic dispatch, `Cow`, Type-State pattern | Planned (Batch 6) |
+| **06** | `06-smart-pointers/` | `Box`, `Rc`/`Weak` cycle safety, `Cell`/`RefCell`, safe linked stack, Arena allocator | Planned (Batch 7) |
+| **07** | `07-concurrency/` | OS & scoped threads, `mpsc` channels, `Arc`/`Mutex`/`RwLock`, atomics, `ThreadPool` | Planned (Batch 8) |
+| **08** | `08-async-internals/` | `Future`, `Poll`, `Pin`/`Unpin`, `Waker`, timer future, single-threaded async executor | Planned (Batch 9) |
+| **09** | `09-systems-unsafe-macros/` | Declarative `macro_rules!`, safe wrappers over `unsafe` & FFI, zero-copy binary parser | Planned (Batch 9) |
+| **10** | `10-capstones/` | `minigrep-cli`, `kv-lsm-store`, `multithreaded-http`, `mini-redis`, `bytecode-vm` | Planned (Batch 10) |
 
 ---
 
-## Building Your First Project
+## Study Guides, Mental Models & Resource Atlas
 
-1. Initialize a new project using Cargo:
-   ```bash
-   cargo new my_project
-   cd my_project
-   ```
-
-2. Explore the project structure:
-   - `src/main.rs`: Entry point of your application.
-   - `Cargo.toml`: Contains project metadata and dependencies.
-
-3. Run your project:
-   ```bash
-   cargo run
-   ```
-
-4. Build your project:
-   ```bash
-   cargo build
-   ```
+- **[Master Resource Atlas (`docs/resources.md`)](docs/resources.md)** — Curated official books, top YouTube channels (`@jonhoo`, `@letsgetrusty`, `@NoBoilerplate`, `@JeremyChone`, `@RyanLevick`), practice sites, and the production Rust crate ecosystem map (Tokio, Serde, Axum, Clap, Rayon, SQLx, Tracing).
+- **Mental Models (`docs/mental-models/`):** Stack & Heap, Ownership & Borrowing, Lifetimes & Variance, Trait Dispatch & Vtables, Concurrency & Atomics, Async Runtime Internals *(added progressively with each track)*.
+- **Cheatsheets (`docs/cheatsheets/`):** Borrow-Checker Error Field Guide, Error Handling Decision Matrix, Type Conversion Traits (`From`/`Into`/`AsRef`/`Deref`/`Cow`).
 
 ---
 
-## Intermediate Topics
+## How to Study With This Repository
 
-### Ownership and Borrowing
-Rust’s ownership model ensures memory safety:
-```rust
-fn main() {
-    let s = String::from("hello");
-    takes_ownership(s);
-
-    let x = 5;
-    makes_copy(x);
-}
-
-fn takes_ownership(some_string: String) {
-    println!("{}", some_string);
-}
-
-fn makes_copy(some_integer: i32) {
-    println!("{}", some_integer);
-}
-```
-
-### Error Handling
-- Using `Result` and `Option`:
-```rust
-fn divide(a: i32, b: i32) -> Result<i32, String> {
-    if b == 0 {
-        Err(String::from("Division by zero"))
-    } else {
-        Ok(a / b)
-    }
-}
-```
-
-### Structs and Enums
-```rust
-struct Rectangle {
-    width: u32,
-    height: u32,
-}
-
-impl Rectangle {
-    fn area(&self) -> u32 {
-        self.width * self.height
-    }
-}
-
-enum Direction {
-    Up,
-    Down,
-    Left,
-    Right,
-}
-```
-
-### Modules and Crates
-Organize your code using modules and import external crates:
-```rust
-mod math {
-    pub fn add(a: i32, b: i32) -> i32 {
-        a + b
-    }
-}
-
-fn main() {
-    let result = math::add(5, 3);
-    println!("Result: {}", result);
-}
-```
-
-### Working with Iterators and Closures
-```rust
-let numbers = vec![1, 2, 3, 4, 5];
-let doubled: Vec<i32> = numbers.iter().map(|x| x * 2).collect();
-```
-
----
-
-## Resources for Further Learning
-
-- [Rust Book](https://doc.rust-lang.org/book/)
-- [Rust by Example](https://doc.rust-lang.org/stable/rust-by-example/)
-- [Rustlings](https://github.com/rust-lang/rustlings)
-- [Rust Playground](https://play.rust-lang.org/)
-
----
-
-Happy coding in Rust!
+1. **Read the track README & mental-model doc first** to build the visual model before reading syntax.
+2. **Watch the linked YouTube deep dive** for tough topics (Ownership, Lifetimes, Atomics, Async).
+3. **Read the `src/*.rs` modules top to bottom** — every module explains *why* Rust enforces each rule, not just how to make the compiler happy.
+4. **Break the code intentionally** (comment out a clone, hold two `&mut` borrows, trigger overflow) to learn how `rustc` diagnostics guide you.
+5. **Run `cargo test -p <crate>`** and add your own test cases before moving to the next track.

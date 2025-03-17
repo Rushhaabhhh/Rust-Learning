@@ -8,4 +8,5 @@
 //! cargo test -p foundations
 //! ```
 
+pub mod compound_types;
 pub mod variables;

@@ -10,4 +10,5 @@
 
 pub mod compound_types;
 pub mod control_flow;
+pub mod modules_visibility;
 pub mod variables;

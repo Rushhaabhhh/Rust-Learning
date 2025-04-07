@@ -9,4 +9,5 @@
 //! cargo test -p ownership-memory
 //! ```
 
+pub mod borrowing;
 pub mod ownership;

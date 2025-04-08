@@ -11,3 +11,4 @@
 
 pub mod borrowing;
 pub mod ownership;
+pub mod slices_strings;

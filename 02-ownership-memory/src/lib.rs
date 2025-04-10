@@ -10,5 +10,6 @@
 //! ```
 
 pub mod borrowing;
+pub mod lifetimes;
 pub mod ownership;
 pub mod slices_strings;

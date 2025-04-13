@@ -69,7 +69,7 @@ cargo run -p first_project --bin advance
 | --- | --- | --- | --- |
 | **00** | [`first_project/`](first_project/) | Starter walkthrough (`main.rs`) + intermediate sampler (`bin/advance.rs`) | Ready |
 | **01** | [`01-foundations/`](01-foundations/) | Immutability, shadowing, overflow arithmetic, control flow, modules & visibility | Ready |
-| **02** | `02-ownership-memory/` | Stack/heap, Move vs Copy, NLL borrow checker, UTF-8 slices, lifetimes & elision | Planned (Batch 3) |
+| **02** | [`02-ownership-memory/`](02-ownership-memory/) | Stack/heap, Move vs Copy, NLL borrow checker, UTF-8 slices, lifetimes & elision | Ready |
 | **03** | `03-types-patterns/` | Struct builders, algebraic enums, exhaustive `match`, `Option`/`Result`, custom `Error` | Planned (Batch 4) |
 | **04** | `04-collections-iterators/` | `Vec` growth, `HashMap` Entry API, `BTreeMap`, `Fn`/`FnMut`/`FnOnce`, custom iterators | Planned (Batch 5) |
 | **05** | `05-generics-traits/` | Trait bounds, associated types, static vs dynamic dispatch, `Cow`, Type-State pattern | Planned (Batch 6) |

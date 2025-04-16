@@ -4,6 +4,7 @@ members = [
     "first_project",
     "01-foundations",
     "02-ownership-memory",
+    "03-types-patterns",
 ]
 
 [workspace.package]

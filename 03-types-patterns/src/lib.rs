@@ -9,4 +9,5 @@
 //! cargo test -p types-patterns
 //! ```
 
+pub mod enums_matching;
 pub mod structs_builders;

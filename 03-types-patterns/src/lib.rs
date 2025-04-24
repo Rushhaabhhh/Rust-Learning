@@ -10,4 +10,5 @@
 //! ```
 
 pub mod enums_matching;
+pub mod option_result;
 pub mod structs_builders;

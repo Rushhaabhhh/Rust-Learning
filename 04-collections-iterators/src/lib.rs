@@ -9,5 +9,6 @@
 //! cargo test -p collections-iterators
 //! ```
 
+pub mod closures;
 pub mod maps_queues;
 pub mod vectors;

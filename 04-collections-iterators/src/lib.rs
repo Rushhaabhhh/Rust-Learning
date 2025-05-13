@@ -10,5 +10,6 @@
 //! ```
 
 pub mod closures;
+pub mod iterators;
 pub mod maps_queues;
 pub mod vectors;

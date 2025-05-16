@@ -15,6 +15,10 @@ name = "foundations"
 version = "0.1.0"
 
 [[package]]
+name = "generics-traits"
+version = "0.1.0"
+
+[[package]]
 name = "ownership-memory"
 version = "0.1.0"
 

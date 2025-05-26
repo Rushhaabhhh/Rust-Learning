@@ -10,5 +10,6 @@
 //! cargo test -p generics-traits
 //! ```
 
+pub mod conversions;
 pub mod dispatch;
 pub mod generics_bounds;

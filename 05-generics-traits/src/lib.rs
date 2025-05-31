@@ -14,3 +14,4 @@ pub mod conversions;
 pub mod dispatch;
 pub mod generics_bounds;
 pub mod newtypes_ops;
+pub mod typestate;

@@ -23,5 +23,9 @@ name = "ownership-memory"
 version = "0.1.0"
 
 [[package]]
+name = "smart-pointers"
+version = "0.1.0"
+
+[[package]]
 name = "types-patterns"
 version = "0.1.0"

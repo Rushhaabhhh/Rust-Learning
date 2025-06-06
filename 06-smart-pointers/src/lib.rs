@@ -5,3 +5,4 @@
 //! with iterative `Drop` (preventing stack overflow), and an index-based Arena allocator.
 
 pub mod box_deref;
+pub mod rc_weak;

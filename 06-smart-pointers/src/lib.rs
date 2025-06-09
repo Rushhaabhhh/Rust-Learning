@@ -6,4 +6,5 @@
 
 pub mod box_deref;
 pub mod interior_mutability;
+pub mod linked_stack;
 pub mod rc_weak;

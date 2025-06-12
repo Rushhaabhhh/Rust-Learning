@@ -4,6 +4,7 @@
 //! trees, `Cell<T>` & `RefCell<T>` interior mutability, a safe singly-linked stack
 //! with iterative `Drop` (preventing stack overflow), and an index-based Arena allocator.
 
+pub mod arena;
 pub mod box_deref;
 pub mod interior_mutability;
 pub mod linked_stack;

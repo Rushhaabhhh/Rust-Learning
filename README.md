@@ -73,7 +73,7 @@ cargo run -p first_project --bin advance
 | **03** | [`03-types-patterns/`](03-types-patterns/) | Struct builders, algebraic enums, exhaustive `match`, `Option`/`Result`, custom `Error` | Ready |
 | **04** | [`04-collections-iterators/`](04-collections-iterators/) | `Vec` growth, `HashMap` Entry API, `BTreeMap`, `Fn`/`FnMut`/`FnOnce`, custom iterators | Ready |
 | **05** | [`05-generics-traits/`](05-generics-traits/) | Trait bounds, associated types, static vs dynamic dispatch, `Cow`, Type-State pattern | Ready |
-| **06** | `06-smart-pointers/` | `Box`, `Rc`/`Weak` cycle safety, `Cell`/`RefCell`, safe linked stack, Arena allocator | Planned (Batch 7) |
+| **06** | [`06-smart-pointers/`](06-smart-pointers/) | `Box`, `Rc`/`Weak` cycle safety, `Cell`/`RefCell`, safe linked stack, Arena allocator | Ready |
 | **07** | `07-concurrency/` | OS & scoped threads, `mpsc` channels, `Arc`/`Mutex`/`RwLock`, atomics, `ThreadPool` | Planned (Batch 8) |
 | **08** | `08-async-internals/` | `Future`, `Poll`, `Pin`/`Unpin`, `Waker`, timer future, single-threaded async executor | Planned (Batch 9) |
 | **09** | `09-systems-unsafe-macros/` | Declarative `macro_rules!`, safe wrappers over `unsafe` & FFI, zero-copy binary parser | Planned (Batch 9) |

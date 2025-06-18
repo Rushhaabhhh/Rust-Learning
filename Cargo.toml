@@ -8,6 +8,7 @@ members = [
     "04-collections-iterators",
     "05-generics-traits",
     "06-smart-pointers",
+    "07-concurrency",
 ]
 
 [workspace.package]

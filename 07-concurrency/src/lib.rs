@@ -4,4 +4,5 @@
 //! `Arc<Mutex<T>>` / `Arc<RwLock<T>>`, deadlock-free lock ordering, lock-free atomics
 //! with `Acquire`/`Release` synchronization, and a reusable work-queue `ThreadPool`.
 
+pub mod channels;
 pub mod threads;

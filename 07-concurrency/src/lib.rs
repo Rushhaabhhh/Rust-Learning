@@ -5,4 +5,5 @@
 //! with `Acquire`/`Release` synchronization, and a reusable work-queue `ThreadPool`.
 
 pub mod channels;
+pub mod shared_state;
 pub mod threads;

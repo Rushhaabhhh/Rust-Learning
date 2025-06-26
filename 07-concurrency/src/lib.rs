@@ -7,4 +7,5 @@
 pub mod atomics;
 pub mod channels;
 pub mod shared_state;
+pub mod thread_pool;
 pub mod threads;

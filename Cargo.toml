@@ -9,6 +9,7 @@ members = [
     "05-generics-traits",
     "06-smart-pointers",
     "07-concurrency",
+    "08-async-internals",
 ]
 
 [workspace.package]

@@ -5,3 +5,4 @@
 //! binary frame parser.
 
 pub mod macros;
+pub mod unsafe_ffi;

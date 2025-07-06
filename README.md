@@ -75,8 +75,8 @@ cargo run -p first_project --bin advance
 | **05** | [`05-generics-traits/`](05-generics-traits/) | Trait bounds, associated types, static vs dynamic dispatch, `Cow`, Type-State pattern | Ready |
 | **06** | [`06-smart-pointers/`](06-smart-pointers/) | `Box`, `Rc`/`Weak` cycle safety, `Cell`/`RefCell`, safe linked stack, Arena allocator | Ready |
 | **07** | [`07-concurrency/`](07-concurrency/) | OS & scoped threads, `mpsc` channels, `Arc`/`Mutex`/`RwLock`, atomics, `ThreadPool` | Ready |
-| **08** | `08-async-internals/` | `Future`, `Poll`, `Pin`/`Unpin`, `Waker`, timer future, single-threaded async executor | Planned (Batch 9) |
-| **09** | `09-systems-unsafe-macros/` | Declarative `macro_rules!`, safe wrappers over `unsafe` & FFI, zero-copy binary parser | Planned (Batch 9) |
+| **08** | [`08-async-internals/`](08-async-internals/) | `Future`, `Poll`, `Pin`/`Unpin`, `Waker`, timer future, single-threaded async executor | Ready |
+| **09** | [`09-systems-unsafe-macros/`](09-systems-unsafe-macros/) | Declarative `macro_rules!`, safe wrappers over `unsafe` & FFI, zero-copy binary parser | Ready |
 | **10** | `10-capstones/` | `minigrep-cli`, `kv-lsm-store`, `multithreaded-http`, `mini-redis`, `bytecode-vm` | Planned (Batch 10) |
 
 ---

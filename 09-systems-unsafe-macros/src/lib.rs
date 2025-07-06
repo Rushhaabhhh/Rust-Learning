@@ -6,3 +6,4 @@
 
 pub mod macros;
 pub mod unsafe_ffi;
+pub mod zero_copy;

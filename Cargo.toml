@@ -12,6 +12,7 @@ members = [
     "08-async-internals",
     "09-systems-unsafe-macros",
     "10-capstones/minigrep-cli",
+    "10-capstones/kv-lsm-store",
 ]
 
 [workspace.package]

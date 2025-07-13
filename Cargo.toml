@@ -11,6 +11,7 @@ members = [
     "07-concurrency",
     "08-async-internals",
     "09-systems-unsafe-macros",
+    "10-capstones/minigrep-cli",
 ]
 
 [workspace.package]

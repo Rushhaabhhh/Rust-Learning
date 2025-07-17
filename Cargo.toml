@@ -13,6 +13,7 @@ members = [
     "09-systems-unsafe-macros",
     "10-capstones/minigrep-cli",
     "10-capstones/kv-lsm-store",
+    "10-capstones/multithreaded-http",
 ]
 
 [workspace.package]

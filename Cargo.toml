@@ -15,6 +15,7 @@ members = [
     "10-capstones/kv-lsm-store",
     "10-capstones/multithreaded-http",
     "10-capstones/mini-redis",
+    "10-capstones/bytecode-vm",
 ]
 
 [workspace.package]

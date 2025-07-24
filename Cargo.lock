@@ -7,6 +7,10 @@ name = "async-internals"
 version = "0.1.0"
 
 [[package]]
+name = "bytecode-vm"
+version = "0.1.0"
+
+[[package]]
 name = "collections-iterators"
 version = "0.1.0"
 

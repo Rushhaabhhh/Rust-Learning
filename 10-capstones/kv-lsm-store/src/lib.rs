@@ -167,7 +167,9 @@ fn write_record<W: Write>(w: &mut W, op: u8, key: &[u8], val: &[u8]) -> io::Resu
     Ok(())
 }
 
-fn read_record<R: Read>(r: &mut R) -> io::Result<Option<(u8, Vec<u8>, Vec<u8>)>> {
+type Record = (u8, Vec<u8>, Vec<u8>);
+
+fn read_record<R: Read>(r: &mut R) -> io::Result<Option<Record>> {
     let mut header = [0u8; 9];
     if r.read(&mut header[..1])? == 0 {
         return Ok(None);

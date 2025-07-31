@@ -77,7 +77,7 @@ cargo run -p first_project --bin advance
 | **07** | [`07-concurrency/`](07-concurrency/) | OS & scoped threads, `mpsc` channels, `Arc`/`Mutex`/`RwLock`, atomics, `ThreadPool` | Ready |
 | **08** | [`08-async-internals/`](08-async-internals/) | `Future`, `Poll`, `Pin`/`Unpin`, `Waker`, timer future, single-threaded async executor | Ready |
 | **09** | [`09-systems-unsafe-macros/`](09-systems-unsafe-macros/) | Declarative `macro_rules!`, safe wrappers over `unsafe` & FFI, zero-copy binary parser | Ready |
-| **10** | `10-capstones/` | `minigrep-cli`, `kv-lsm-store`, `multithreaded-http`, `mini-redis`, `bytecode-vm` | Planned (Batch 10) |
+| **10** | [`10-capstones/`](10-capstones/) | `minigrep-cli`, `kv-lsm-store`, `multithreaded-http`, `mini-redis`, `bytecode-vm` | Ready |
 
 ---
 

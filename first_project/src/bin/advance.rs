@@ -25,7 +25,7 @@ fn main() {
     }
 
     // 2. Iterators and Closures
-    let numbers = vec![1, 2, 3, 4, 5];
+    let numbers = [1, 2, 3, 4, 5];
     let doubled: Vec<_> = numbers.iter().map(|x| x * 2).collect();
     println!("Doubled numbers: {doubled:?}");
 

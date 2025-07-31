@@ -18,6 +18,7 @@ pub fn longest<'a>(x: &'a str, y: &'a str) -> &'a str {
 
 /// Independent lifetimes `'a` and `'b`: `delimiter` can be dropped immediately after
 /// calling `split_before`, because the returned slice ONLY borrows from `haystack` (`'a`)!
+#[allow(clippy::needless_lifetimes)] // Show both input lifetimes explicitly for the lesson.
 pub fn split_before<'a, 'b>(haystack: &'a str, delimiter: &'b str) -> &'a str {
     match haystack.find(delimiter) {
         Some(idx) => &haystack[..idx],

@@ -29,6 +29,7 @@ fn main() {
 
     // Variables become mutable with the `mut` keyword
     let mut a = 5;
+    println!("a before mutation is {a}");
     a = 6;
     println!("a is {a}");
 

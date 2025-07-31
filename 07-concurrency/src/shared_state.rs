@@ -3,7 +3,6 @@
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, RwLock};
-use std::thread;
 
 /// Bank account with a globally unique `id` so two-account transfers always lock
 /// in deterministic ascending `id` order — making AB-BA deadlocks impossible!
@@ -85,6 +84,7 @@ impl ConcurrentConfig {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::thread;
 
     #[test]
     fn ordered_locking_prevents_abba_deadlock_under_contention() {

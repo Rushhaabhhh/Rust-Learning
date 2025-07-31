@@ -10,15 +10,14 @@
 /// Demonstrates block expressions: the final expression without a trailing `;` is the
 /// block's value. Adding `;` turns it into a statement evaluating to `()`.
 pub fn compute_discounted_price(unit_price: u32, quantity: u32) -> u32 {
-    let subtotal = {
+    {
         let raw = unit_price.saturating_mul(quantity);
         if quantity >= 10 {
             raw - (raw / 10) // 10% bulk discount (expression!)
         } else {
             raw
         }
-    };
-    subtotal
+    }
 }
 
 /// Demonstrates early `return` vs tail expression return.
@@ -131,6 +130,6 @@ mod tests {
     #[test]
     #[should_panic(expected = "invariant violated: bad state")]
     fn diverging_function_panics_as_never_type() {
-        let _value: i32 = unreachable_branch("bad state");
+        unreachable_branch("bad state");
     }
 }
